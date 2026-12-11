@@ -10,7 +10,7 @@ import {
   VscVerified,
 } from "react-icons/vsc";
 
-const EMAIL = "Widadur24@students.unugha.id";
+const EMAIL = "widadur26@gmail.com";
 const WHATSAPP = "https://wa.me/6288213407868";
 
 const goTo = (id) =>

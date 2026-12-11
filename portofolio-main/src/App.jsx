@@ -283,7 +283,7 @@ function App() {
           {/* Contact Form saja - Centered */}
           <div className="w-full max-w-2xl mx-auto" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" data-aos-once="true">
               <form
-                action="https://formsubmit.co/Widadur24@students.unugha.id"
+                action="https://formsubmit.co/widadur26@gmail.com"
                 method="POST"
                 className="edge-glow bg-white/[0.02] backdrop-blur-xl border border-white/[0.07] p-10 w-full rounded-3xl shadow-[0_40px_90px_-60px_rgba(0,0,0,0.9)] flex flex-col gap-6"
                 autoComplete="off"
