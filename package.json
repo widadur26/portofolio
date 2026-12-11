@@ -1,0 +1,20 @@
+{
+  "name": "portofolio-widd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm --prefix portofolio-main run dev",
+    "build": "npm --prefix portofolio-main run build",
+    "preview": "npm --prefix portofolio-main run preview",
+    "lint": "npm --prefix portofolio-main run lint",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.0.12"
+  }
+}

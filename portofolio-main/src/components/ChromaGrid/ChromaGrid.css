@@ -1,0 +1,336 @@
+.chroma-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  grid-auto-rows: auto;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem;
+  box-sizing: border-box;
+
+  --x: 50%;
+  --y: 50%;
+  --r: 220px;
+}
+
+/* Soft pointer glow that follows the cursor behind the cards */
+.chroma-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 32px;
+  background: radial-gradient(
+    420px circle at var(--x) var(--y),
+    rgba(124, 58, 237, 0.12),
+    rgba(76, 29, 149, 0.06) 40%,
+    transparent 65%
+  );
+}
+
+@media (max-width: 1024px) {
+  .chroma-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0.25rem;
+  }
+}
+
+.chroma-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.4s ease, box-shadow 0.5s ease;
+  /* Interior stays black — violet bloom only lives on the card corners */
+  background:
+    radial-gradient(
+      130% 95% at -8% -8%,
+      rgba(76, 29, 149, 0.5) 0%,
+      rgba(76, 29, 149, 0.12) 40%,
+      rgba(76, 29, 149, 0) 64%
+    ),
+    radial-gradient(
+      130% 95% at 108% 108%,
+      rgba(46, 16, 101, 0.55) 0%,
+      rgba(46, 16, 101, 0.14) 40%,
+      rgba(46, 16, 101, 0) 64%
+    ),
+    #070707;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-color: rgba(139, 92, 246, 0.24);
+  --card-border: rgba(139, 92, 246, 0.55);
+}
+
+.chroma-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--card-border);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.65),
+    0 0 32px -10px var(--card-border);
+}
+
+.chroma-card:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 3px;
+}
+
+.chroma-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y),
+      var(--spotlight-color),
+      transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+.chroma-card:hover::before {
+  opacity: 1;
+}
+
+.chroma-mockup-container {
+  padding: 1.25rem 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mockup-background-box {
+  position: relative;
+  width: 100%;
+  padding: 1.25rem 1rem 1.5rem;
+  border-radius: 20px;
+  /* Interior: solid black, no tinted fill */
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Meta bar: index + live badge */
+.mockup-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mockup-index {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  backdrop-filter: blur(6px);
+}
+
+.mockup-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  backdrop-filter: blur(6px);
+}
+
+.mockup-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.8);
+}
+
+.mockup-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* Device Mockup */
+.device-mockup {
+  position: relative;
+  width: 90%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.device-screen {
+  background: #000;
+  border: 6px solid #1a1a1a;
+  border-bottom: 20px solid #1a1a1a; /* Bottom chin of iMac */
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chroma-card:hover .device-screen {
+  transform: translateY(-4px);
+}
+
+.device-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #111;
+}
+
+.device-stand {
+  position: relative;
+  width: 60px;
+  height: 40px;
+  background: linear-gradient(180deg, #333, #1a1a1a);
+  margin: -1px auto 0;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.apple-logo {
+  color: #444;
+  width: 10px;
+  height: 10px;
+}
+
+.device-base {
+  width: 100px;
+  height: 4px;
+  background: #111;
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Tech Stack Icons */
+.mockup-tech-stack {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.tech-icon-large {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.tech-icon-large:hover {
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* Card footer */
+.chroma-info {
+  margin-top: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: rgba(0, 0, 0, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chroma-info-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.chroma-info .name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.chroma-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d4d4d8;
+  transform: translate(4px, -4px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chroma-card:hover .chroma-arrow {
+  transform: translate(0, 0);
+  opacity: 1;
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(167, 139, 250, 0.6);
+  color: #fff;
+}
+
+.chroma-info .role {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.chroma-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a78bfa;
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.chroma-card:hover .chroma-view {
+  gap: 0.7rem;
+  color: #c4b5fd;
+}
+
+.chroma-fade {
+  display: none; /* Disabling fade to show the colorful mockup better */
+}

@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════
+   PALET — Violet atelier
+   Satu keluarga ungu, permukaan nyaris hitam, garis rambut tipis.
+   Tidak ada glow neon tebal, tidak ada pelangi.
+   ════════════════════════════════════════════════════════════════ */
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --v-50: #f5f3ff;
+  --v-200: #ddd6fe;
+  --v-300: #c4b5fd;
+  --v-400: #a78bfa;
+  --v-500: #8b5cf6;
+  --v-600: #7c3aed;
+  --v-700: #6d28d9;
+  --v-950: #150d2b;
+
+  /* garis rambut */
+  --hairline: rgba(167, 139, 250, 0.16);
+  --hairline-soft: rgba(255, 255, 255, 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Poppins", sans-serif;
+    @apply bg-[#07060a] text-white antialiased;
+  }
+}
+
+/* Custom Scrollbar for a smoother feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07060a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2440;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d345c;
+}
+
+/* ── Headline gradasi yang bergerak ────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    #7c3aed 0%,
+    #e9d5ff 18%,
+    #a78bfa 38%,
+    #7c3aed 58%,
+    #ddd6fe 78%,
+    #7c3aed 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 9s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* ── Garis rambut dengan cahaya yang menyusur ──────────────────── */
+/* Pakai: <div className="rule mx-auto mt-7 w-40" />                */
+.rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0) 0%,
+    rgba(167, 139, 250, 0.12) 18%,
+    rgba(221, 214, 254, 0.6) 50%,
+    rgba(167, 139, 250, 0.12) 82%,
+    rgba(167, 139, 250, 0) 100%
+  );
+  background-size: 220% 100%;
+  animation: rule-flow 7s linear infinite;
+}
+
+@keyframes rule-flow {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+/* ── Cincin gradasi yang berputar pelan di tepi komponen ──────── */
+/* Beri kelas `edge-glow` pada elemen ber-position:relative         */
+.edge-glow {
+  position: relative;
+}
+
+.edge-glow-soft {
+  position: relative;
+}
+
+.edge-glow::after,
+.edge-glow-soft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--edge-angle),
+    rgba(139, 92, 246, 0) 0deg,
+    rgba(139, 92, 246, 0.28) 60deg,
+    rgba(196, 181, 253, 0.85) 120deg,
+    rgba(232, 121, 249, 0.45) 158deg,
+    rgba(139, 92, 246, 0.22) 220deg,
+    rgba(139, 92, 246, 0) 300deg,
+    rgba(139, 92, 246, 0) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+  animation: edge-sweep 16s linear infinite;
+}
+
+@keyframes edge-sweep {
+  to {
+    --edge-angle: 360deg;
+  }
+}
+
+/* Varian hemat: cincin hanya menyala saat disentuh */
+.edge-glow-soft::after {
+  opacity: 0;
+  animation-play-state: paused;
+  transition: opacity 0.45s ease;
+}
+.edge-glow-soft:hover::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+/* ── Tombol utama: gradasi ungu yang bergeser pelan ───────────── */
+.btn-accent {
+  background: linear-gradient(
+    115deg,
+    #5b21b6 0%,
+    #7c3aed 24%,
+    #a78bfa 50%,
+    #7c3aed 74%,
+    #5b21b6 100%
+  );
+  background-size: 220% 100%;
+  animation: gradient-shift 8s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 30px -16px rgba(124, 58, 237, 0.9);
+  transition:
+    background-position 0.5s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.btn-accent:hover {
+  background-position: 100% center;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 34px -16px rgba(139, 92, 246, 0.95);
+}
+.btn-accent:active {
+  transform: translateY(0);
+}
+
+/* ── Tombol sekunder: garis rambut, tanpa isi ─────────────────── */
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+  background: rgba(139, 92, 246, 0.08);
+  transform: translateY(-1px);
+}
+
+/* ── Titik status berdenyut lembut ────────────────────────────── */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  animation: pulse-ring 2.6s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Biar anchor (#home, #about, dst) tidak tertutup navbar */
+#home,
+#about,
+#project,
+#certificate,
+#contact {
+  scroll-margin-top: 6rem;
+}
