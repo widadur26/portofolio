@@ -6,9 +6,9 @@ import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphe
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 import './Lanyard.css';
 
-const CARD_GLB   = '/portofolio/assets/card.glb';
-const LANYARD_TX = '/portofolio/assets/lanyard.png';
-const BASE_URL   = '/portofolio/assets';
+const BASE_URL   = `${import.meta.env.BASE_URL}assets`;
+const CARD_GLB   = `${BASE_URL}/card.glb`;
+const LANYARD_TX = `${BASE_URL}/lanyard.png`;
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
