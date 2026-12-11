@@ -188,7 +188,7 @@ export const listProyek = [
   },
   {
     id: 2,
-    image: Proyek2,
+    image: Proyek3,
     tag: "Sistem Informasi",
     title: "KeyTrack UNUGHA",
     subtitle: "Room key lending system for UNUGHA Cilacap with an admin dashboard.",
@@ -200,7 +200,7 @@ export const listProyek = [
   },
   {
     id: 3,
-    image: Proyek3,
+    image: Proyek2,
     tag: "Website",
     title: "Nayaka Trans Indo",
     subtitle: "Car rental site for PT. Nayaka Trans Indo — booking without a middleman.",
