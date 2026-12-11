@@ -260,7 +260,7 @@ export const listProyek = [
   },
   {
     id: 8,
-    image: Proyek8,
+    image: Proyek9,
     tag: "Website",
     title: "Asasunnajaah Ponpes",
     subtitle: "Pesantren profile with online student admission (PSB).",
@@ -272,7 +272,7 @@ export const listProyek = [
   },
   {
     id: 9,
-    image: Proyek9,
+    image: Proyek8,
     tag: "Website",
     title: "Mustalahapedia",
     subtitle: "Interactive dictionary of hadith terminology for students.",
